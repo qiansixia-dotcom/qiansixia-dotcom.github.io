@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>复旦邱锡鹏团队提出「上下文世界建模」：无需微调，VLA即可适应新环境 · 夏千斯</title><link href="article.css" rel="stylesheet"/><link href="../typography.css" rel="stylesheet"/></head>
+<body class="article-page" id="top"><header><a href="../index.html#writing">← 返回专栏作品</a><a href="../index.html">夏千斯 · Qiansi Xia</a></header>
+<main><h1 class="imported-title">复旦邱锡鹏团队提出「上下文世界建模」：无需微调，VLA即可适应新环境</h1><p class="article-publication" data-source="user-provided"><time datetime="2026-06-30">2026.06.30</time></p><article data-source="https://hub.baai.ac.cn/view/56000">
+<p><strong>视觉-语言-动作（VLA）</strong>模型，在部署时往往会遇到一个问题：一旦相机视角、安装位置或机器人形态稍有变化，性能就可能会下降。</p>
+<p>以往的<strong>“上下文学习”（In-Context Learning ) </strong>，通常把上下文当作示范，靠人工演示任务执行，机器人并不知道整套系统该如何运作。一旦部署环境改变，研究人员往往只能<strong>重新收集数据、重新调模型</strong>，既费时也费力。</p>
+<p>针对这一问题，复旦大学邱锡鹏教授团队提出了<strong>“上下文世界建模”</strong>（In-Context World Modeling，ICWM）。在任务执行前，机器人会进行一小段与任务无关的随机探测，再将<strong>交互过程</strong>作为<strong>上下文输入模型</strong>，以此判断整套系统如何运作。</p>
+<figure class="article-figure"><a aria-label="查看大图：论文首页信息" href="assets/icwm/figure-01.webp"><img alt="论文首页信息" loading="lazy" src="assets/icwm/figure-01.webp"/></a><figcaption>论文首页信息</figcaption></figure>
+<p class="paper-link"><strong>论文链接</strong><a href="https://arxiv.org/abs/2606.26025">arXiv · 2606.26025</a></p>
+<p><strong>仿真和真实机器人实验表明</strong>，ICWM 整体表现显著优于现有方法。该方法<strong>只需少量随机探测</strong>，便能在无需额外示范和参数更新的情况下适应新环境，并提升跨视角与跨配置的泛化能力。</p>
+<h2>ICWM 是如何设计的？</h2>
+<p>与传统 VLA 模型相比，ICWM 会先根据交互上下文判断当前系统配置，再生成后续动作，无需重新示范或参数更新。具体流程可以分为训练和推理阶段：</p>
+<p><strong>训练阶段：</strong>研究团队会在每个任务样本前拼接一段与任务无关的<strong>交互片段</strong>，作为<strong>上下文输入</strong>。根据交互带来的<strong>画面变化</strong>，模型会判断当前系统的配置。ICWM 没有加入独立的世界模型，而是直接使用 VLA 主干来处理这段交互历史。这样既简化了结构，也能让信息能够直接用于动作预测。</p>
+<p><strong>推理阶段</strong>：机器人不会直接执行任务，而是先进行<strong>主动探测</strong>（active probing），记录动作前后的观测变化，形成<strong>交互上下文</strong>（interaction context）。随后，模型再把当前看到的上下文、画面和任务指令一起作为输入，判断接下来该怎么做。</p>
+<figure class="article-figure"><a aria-label="查看大图：图｜ICWM 的训练与推理流程概览。" href="assets/icwm/figure-02.webp"><img alt="图｜ICWM 的训练与推理流程概览。" loading="lazy" src="assets/icwm/figure-02.webp"/></a><figcaption>图｜ICWM 的训练与推理流程概览。</figcaption></figure>
+<h2>实验结果</h2>
+<p>在实验阶段，研究团队进行了<strong>跨视角、真实机器人和多种分布外扰动实验</strong>。实验结果表明，ICWM 借助交互上下文提升了对新环境的适应能力，并展现出向语义变化和机器人形态变化等场景扩展的潜力。</p>
+<h3>1.仿真结果</h3>
+<p>研究团队先在LIBERO 仿真基准上做了<strong>跨视角实验</strong>。结果显示，ICWM 在已见和新视角下都优于基线。相比仅依赖多视角训练的方法，它在已见视角下平均高出 8.1 %，在新视角下平均高出 13.0 %。</p>
+<p>即使把真实相机参数直接输入模型，<strong>模型的泛化表现仍不如 ICWM</strong>。在长时序任务上，ICWM 也能更好地控制累积误差。</p>
+<figure class="article-figure"><a aria-label="查看大图：图｜在 LIBERO 基准上，已见视角与未见视角的成功率（%）。" href="assets/icwm/figure-03.webp"><img alt="图｜在 LIBERO 基准上，已见视角与未见视角的成功率（%）。" loading="lazy" src="assets/icwm/figure-03.webp"/></a><figcaption>图｜在 LIBERO 基准上，已见视角与未见视角的成功率（%）。</figcaption></figure>
+<h3>2.真实机器人实验</h3>
+<p>在 <strong>UR5e 真实机器人平台</strong>上，<strong>ICWM 同样明显优于基线。</strong>研究团队使用一套 12 相机的多视角系统进行评估，任务覆盖堆叠、抓取和拾取、放置等操作。</p>
+<p>结果显示，标准 VLA 对视角变化较为敏感，从训练视角切换到测试视角后，平均成功率会从 68% 降至 17%，ICWM 的稳定性则更强。</p>
+<figure class="article-figure"><a aria-label="查看大图：图｜在 UR5e 平台上的真实世界评测。" href="assets/icwm/figure-04.webp"><img alt="图｜在 UR5e 平台上的真实世界评测。" loading="lazy" src="assets/icwm/figure-04.webp"/></a><figcaption>图｜在 UR5e 平台上的真实世界评测。</figcaption></figure>
+<p><strong>定性结果</strong>也显示，转换到新环境后，普通模型容易出现位置偏移、过早闭合夹爪等问题，ICWM 的表现则相对稳定。</p>
+<figure class="article-figure"><a aria-label="查看大图：图｜定性对比。" href="assets/icwm/figure-05.webp"><img alt="图｜定性对比。" loading="lazy" src="assets/icwm/figure-05.webp"/></a><figcaption>图｜定性对比。</figcaption></figure>
+<h3>3.消融与分析</h3>
+<p><strong>消融实验显示，ICWM 的性能提升来自交互上下文，而并非简单的模式匹配。</strong></p>
+<p>去掉<strong>图像信息</strong>后，模型表现下降最明显，平均成功率从 25.0% 降到 10.9%；去掉<strong>动作信息</strong>，或不提供交互上下文，模型表现也会下降。如果<strong>提供一段错误的上下文</strong>，模型表现甚至比没有上下文时更差。此外，<strong>对照实验</strong>也表明，模型只有经过专门训练，才能利用<strong>交互上下文</strong>适应环境；否则，即使在测试时提供同样的信息，性能也几乎为零。</p>
+<figure class="article-figure"><a aria-label="查看大图：图｜交互上下文消融实验。" href="assets/icwm/figure-06.webp"><img alt="图｜交互上下文消融实验。" loading="lazy" src="assets/icwm/figure-06.webp"/></a><figcaption>图｜交互上下文消融实验。</figcaption></figure>
+<p>从<strong>可视化结果</strong>看，模型已经能够区分不同视角和配置：<strong>相同视角下的数据分布更集中，不同视角之间的区分也更清晰</strong>。</p>
+<figure class="article-figure"><a aria-label="查看大图：图｜不同分布外（OOD）视角下的 Ψ(T) 的 t-SNE 可视化。" href="assets/icwm/figure-07.webp"><img alt="图｜不同分布外（OOD）视角下的 Ψ(T) 的 t-SNE 可视化。" loading="lazy" src="assets/icwm/figure-07.webp"/></a><figcaption>图｜不同分布外（OOD）视角下的 Ψ(T) 的 t-SNE 可视化。</figcaption></figure>
+<p><strong>研究团队发现，ICWM 效果并不依赖某一种特定的探测方式。</strong>无论采用随机探测，还是仅沿 XY、Z 或旋转方向运动，ICWM 都稳定优于对照方法，成功率提升约 15% 至 27%。泛化实验也显示，ICWM 对机器人形态变化具有较强适应性，在语义扰动场景下同样有一定提升。</p>
+<figure class="article-figure"><a aria-label="查看大图：图｜分布外（OOD）视角下，不同探测策略的成功率（%）。" href="assets/icwm/figure-08.webp"><img alt="图｜分布外（OOD）视角下，不同探测策略的成功率（%）。" loading="lazy" src="assets/icwm/figure-08.webp"/></a><figcaption>图｜分布外（OOD）视角下，不同探测策略的成功率（%）。</figcaption></figure>
+<figure class="article-figure"><a aria-label="查看大图：图｜对语义场景变化和机器人形态变化的鲁棒性。" href="assets/icwm/figure-09.webp"><img alt="图｜对语义场景变化和机器人形态变化的鲁棒性。" loading="lazy" src="assets/icwm/figure-09.webp"/></a><figcaption>图｜对语义场景变化和机器人形态变化的鲁棒性。</figcaption></figure>
+<h2>不足与未来方向</h2>
+<p>尽管 ICWM 显著提升了 <strong>VLA 在新环境中的适应能力</strong>，但研究团队也指出，该方法仍存在以下不足：</p>
+<p>首先，在部分极端视角条件下，<strong>ICWM 的性能提升仍然有限</strong>。原因在于，这些视角往往伴随更严重的遮挡，操作目标在执行过程中也更容易短暂移出相机视野。未来，模型仍需结合<strong>多视角感知、主动视角调整</strong>以及更强的<strong>遮挡建模能力</strong>。</p>
+<p>其次，在<strong>语义扰动实验中</strong>，ICWM 的提升仍较为有限。当前训练数据中的场景语义和组合配置还不够丰富。未来，若能进一步扩充场景语义、组合配置更丰富的训练数据，ICWM 在语义扰动场景中的表现则有望继续提升。</p>
+<p>更多技术细节，详见原论文。</p>
+</article><nav class="related"><a href="../index.html#writing">返回全部作品</a><a href="#top">回到顶部 ↑</a></nav></main>
+<footer>夏千斯 · Qiansi Xia</footer></body></html>
