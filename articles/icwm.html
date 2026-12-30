@@ -7,8 +7,7 @@
 <p><strong>视觉-语言-动作（VLA）</strong>模型，在部署时往往会遇到一个问题：一旦相机视角、安装位置或机器人形态稍有变化，性能就可能会下降。</p>
 <p>以往的<strong>“上下文学习”（In-Context Learning ) </strong>，通常把上下文当作示范，靠人工演示任务执行，机器人并不知道整套系统该如何运作。一旦部署环境改变，研究人员往往只能<strong>重新收集数据、重新调模型</strong>，既费时也费力。</p>
 <p>针对这一问题，复旦大学邱锡鹏教授团队提出了<strong>“上下文世界建模”</strong>（In-Context World Modeling，ICWM）。在任务执行前，机器人会进行一小段与任务无关的随机探测，再将<strong>交互过程</strong>作为<strong>上下文输入模型</strong>，以此判断整套系统如何运作。</p>
-<figure class="article-figure"><a aria-label="查看大图：论文首页信息" href="assets/icwm/figure-01.webp"><img alt="论文首页信息" loading="lazy" src="assets/icwm/figure-01.webp"/></a><figcaption>论文首页信息</figcaption></figure>
-<p class="paper-link"><strong>论文链接</strong><a href="https://arxiv.org/abs/2606.26025">arXiv · 2606.26025</a></p>
+<figure class="article-figure"><a aria-label="查看 ICWM 论文首页大图" href="assets/icwm/figure-01.webp"><img alt="ICWM 论文首页" loading="lazy" src="assets/icwm/figure-01.webp"/></a><figcaption>论文链接：<a href="https://arxiv.org/abs/2606.26025">https://arxiv.org/abs/2606.26025</a></figcaption></figure>
 <p><strong>仿真和真实机器人实验表明</strong>，ICWM 整体表现显著优于现有方法。该方法<strong>只需少量随机探测</strong>，便能在无需额外示范和参数更新的情况下适应新环境，并提升跨视角与跨配置的泛化能力。</p>
 <h2>ICWM 是如何设计的？</h2>
 <p>与传统 VLA 模型相比，ICWM 会先根据交互上下文判断当前系统配置，再生成后续动作，无需重新示范或参数更新。具体流程可以分为训练和推理阶段：</p>

@@ -8,13 +8,12 @@
 <p>尽管视觉-语言-动作（VLA）模型展现出了作为通用具身策略学习范式的潜力，但依然只是“被动学习”，无法预测环境在干预下的未来状态。</p>
 <p>在这一背景下，<strong>世界动作模型（World Action Models）</strong>，即“一种统一环境动态建模（世界建模）与动作生成的具身基座模型”，正成为学界、业界的热门研究方向之一。</p>
 <p>日前，复旦大学团队及其合作者在一篇最新综述文章中系统梳理了世界动作模型的定义、架构、训练数据、基准、开放挑战和未来机遇。</p>
-<figure class="article-figure"><a aria-label="查看大图：论文首页信息" href="assets/wam-survey/paper.png"><img alt="论文首页信息" loading="lazy" src="assets/wam-survey/paper.png"/></a><figcaption>论文首页信息</figcaption></figure>
-<p class="paper-link"><strong>论文链接</strong><a href="https://arxiv.org/abs/2605.12090">arXiv · 2605.12090</a></p>
+<figure class="article-figure"><a aria-label="查看论文首页大图" href="assets/wam-survey/paper.png"><img alt="世界动作模型综述论文首页" loading="lazy" src="assets/wam-survey/paper.png"/></a><figcaption>论文链接：<a href="https://arxiv.org/abs/2605.12090">https://arxiv.org/abs/2605.12090</a></figcaption></figure>
 <p>研究团队表示，世界动作模型具备更强的物理理解力、在未知环境中更优的泛化能力，并能够利用大规模缺乏动作标注的人类视频数据，有效扩展具身策略学习的数据基础。</p>
 <p>该综述对世界动作模型领域提供了首次系统且批判性的分析，为理解设计空间提供了一个概念框架，并为进入这一快速演进领域的科研人员提供了一份实用指南。</p>
 <h2>架构</h2>
 <p>研究团队指出，不同于 VLA 世界模型（WM），世界动作模型需同时具备以下特点：一是能预测世界，二是能让动作对齐预测。世界动作模型既要预测环境的物理演化，也要让生成的动作与预测出的未来状态相匹配。</p>
-<figure class="article-figure"><a aria-label="查看大图：图｜VLA、WM 和 WAM 的概念定义与比较。" href="assets/wam-survey/def.png"><img alt="图｜VLA、WM 和 WAM 的概念定义与比较。" loading="lazy" src="assets/wam-survey/def.png"/></a><figcaption>图｜VLA、WM 和 WAM 的概念定义与比较。</figcaption></figure>
+<figure class="article-figure"><a aria-label="查看大图：图｜VLA、WM 和 WAM 的概念定义与比较。" href="assets/wam-survey/concept-comparison.png?v=20261230"><img alt="图｜VLA、WM 和 WAM 的概念定义与比较。" loading="lazy" src="assets/wam-survey/concept-comparison.png?v=20261230"/></a><figcaption>图｜VLA、WM 和 WAM 的概念定义与比较。</figcaption></figure>
 <p>在架构上，研究团队将现有 WAM 分为两类：<strong>级联式 WAM</strong> 和<strong>联合式 WAM</strong>。</p>
 <figure class="article-figure"><a aria-label="查看大图：图｜代表性世界动作模型的时间演变与分类。" href="assets/wam-survey/tree_map.png"><img alt="图｜代表性世界动作模型的时间演变与分类。" loading="lazy" src="assets/wam-survey/tree_map.png"/></a><figcaption>图｜代表性世界动作模型的时间演变与分类。</figcaption></figure>
 <p>第一类是<strong>级联式 WAM</strong>。它先由世界模型生成未来状态或视觉计划，再由动作模型从中解码机器人动作。中间规划载体既可以是未来 RGB 帧、光流、深度图等显式视觉结果，也可以是压缩后的潜在表示。显式视觉计划更直观，但还需要通过逆动力学模型、动作模型或几何提取等方式转化为可执行动作；潜在表示则不直接生成完整像素级画面，而是在更紧凑的特征空间承载规划信息，计算开销更低，但可解释性相对较弱。</p>
