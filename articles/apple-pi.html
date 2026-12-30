@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>研究实锤：世界模型根本不懂物理定律，属于它的“ChatGPT时刻”还很远 · 夏千斯</title><link href="article.css" rel="stylesheet"/><link href="../typography.css" rel="stylesheet"/></head>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>世界模型根本不懂物理定律，属于它的“ChatGPT时刻”还很远 · 夏千斯</title><link href="article.css" rel="stylesheet"/><link href="../typography.css" rel="stylesheet"/></head>
 <body class="article-page"><header><a href="../index.html#writing">← 返回专栏作品</a><a href="../index.html">夏千斯 · Qiansi Xia</a></header><main>
-<div class="eyebrow">学术头条 / 专栏写作 / 01</div><h1>研究实锤：世界模型根本不懂物理定律，属于它的“ChatGPT时刻”还很远</h1><p class="article-publication" data-source="user-provided"><time datetime="2026-07-29">2026.07.29</time></p>
+<div class="eyebrow">学术头条 / 专栏写作 / 01</div><h1>世界模型根本不懂物理定律，属于它的“ChatGPT时刻”还很远</h1><p class="article-publication" data-source="user-provided"><time datetime="2026-07-29">2026.07.29</time></p>
 <article><p>近年来，基于视频生成模型的世界模型（World Models）已成为人工智能领域备受关注的方向之一。Sora、Genie、Cosmos、V-JEPA 这些视频生成模型，都指向了一个共同的假设：如果它们看过足够多的视频，或许就会逐步形成“物理直觉”，进而理解物理世界。</p>
 <p>然而，问题在于，现有基准很难验证这一假设是否成立。</p>
 <p>视频生成模型究竟是遵循了物理定律，还只是生成了看起来正确的结果？它能否像牛顿一样用物理定律思考，而不只是像亚里士多德那样依赖“直觉”？</p>
 <p>针对这些问题，南洋理工大学 S-Lab 团队及其合作者提出了<strong>首个以物理定律为核心的视频模型评估基准 Apple-π</strong>。结果表明，当前的视频生成模型距离可靠的通用世界模拟器仍有很大差距，<strong>受测视频模型中的最高平均得分也只有 0.473</strong>。</p>
-<figure class="article-figure"><a aria-label="查看大图：论文首页信息（按官方 HTML 排版）" href="assets/apple-pi/paper.png"><img alt="论文首页信息（按官方 HTML 排版）" loading="lazy" src="assets/apple-pi/paper.png"/></a><figcaption>论文首页信息（按官方 HTML 排版）</figcaption></figure><p>论文链接：<a href="https://arxiv.org/abs/2607.16401">https://arxiv.org/abs/2607.16401</a></p>
+<figure class="article-figure"><a aria-label="查看 Apple-π 论文首页大图" href="assets/apple-pi/paper.png?v=20261230-original"><img alt="Apple-π 论文首页" loading="lazy" src="assets/apple-pi/paper.png?v=20261230-original"/></a><figcaption>论文链接：<a href="https://arxiv.org/abs/2607.16401">https://arxiv.org/abs/2607.16401</a></figcaption></figure>
 <p>研究团队表示，即使现有模型能根据标注好的第一帧画面生成看起来合理的运动，也<strong>不代表它们真的看懂了物体关系、学会了物理规律</strong>，或能始终按一致的运动规律生成结果。</p>
 <p>这项工作旨在帮助未来的视频生成模型真正学会依照物理定律理解和模拟世界，但属于世界模型的“ChatGPT时刻”依然很远，而要做到这一点，研究人员还需要为视频世界模型赋予更强的场景理解能力、更丰富的物理推理数据，以及专门面向推理的后训练。</p>
 <h2>Apple-π，锚定在物理定律中的基准</h2><p>Apple-π 是首个以物理定律为核心的视频模型评估基准。它要求模型感知相关物理量、表述支配定律，推导出符合定律的后续运动，并定位推理失败发生在哪一步。</p><figure class="article-figure"><a aria-label="查看大图：图｜Apple-π 概览。" href="assets/apple-pi/S0.F1.png"><img alt="图｜Apple-π 概览。" loading="lazy" src="assets/apple-pi/S0.F1.png"/></a><figcaption>图｜Apple-π 概览。</figcaption></figure>
