@@ -6,8 +6,7 @@
 <p>具身智能时代，通用机器人策略距离“登顶”还有多远？现有基准仍难以回答这个问题。</p>
 <p>不少基准依赖简单、短程或技能范围狭窄的任务；仿真评估效率高、易扩展，但难以反映真实物理部署能力；真实世界评估更接近实际部署，却成本高、耗时长，也更难复现。</p>
 <p>针对这一问题，来自香港大学、加州大学伯克利分校、清华大学、北京大学等联合研究团队提出了面向仿真与真实世界的统一评估基准 <strong>RoboDojo</strong>，覆盖多样、长时程、精度要求高、依赖记忆和开放式的操作场景。</p>
-<figure class="article-figure"><a href="assets/robodojo/paper.png" aria-label="查看大图：论文首页信息"><img src="assets/robodojo/paper.png" alt="论文首页信息" loading="lazy"></a><figcaption>论文首页信息</figcaption></figure>
-<p class="paper-link"><strong>论文链接</strong><a href="https://arxiv.org/abs/2607.04434">arXiv · 2607.04434</a></p>
+<figure class="article-figure"><a href="assets/robodojo/paper.png?v=20261230-original" aria-label="查看 RoboDojo 论文首页大图"><img src="assets/robodojo/paper.png?v=20261230-original" alt="RoboDojo 论文首页" loading="lazy"></a><figcaption>论文链接：<a href="https://arxiv.org/abs/2607.04434">https://arxiv.org/abs/2607.04434</a></figcaption></figure>
 <p>实验结果显示，现有通用机器人操作策略还远谈不上可靠：即便是当前 SOTA 模型，也难以稳定完成 <strong>RoboDojo</strong> 中的复杂任务，在真实世界部署中成功率仅 <strong>12.8%</strong>，远低于人类遥操作的满分表现。</p>
 <p>基于这些结果，研究团队建立了公开排行榜，系统分析了当前策略在仿真与真实世界中的局限，并提出了未来通用操作策略的关键方向。</p>
 <figure class="article-figure"><a href="assets/robodojo/S0.F1.png" aria-label="查看大图：图｜RoboDojo 概览。"><img src="assets/robodojo/S0.F1.png" alt="图｜RoboDojo 概览。" loading="lazy"></a><figcaption>图｜RoboDojo 概览。</figcaption></figure>
@@ -32,24 +31,24 @@
 <p>研究团队发现，现有通用机器人操作策略整体仍不可靠：即便是当前领先模型，也与人类专家存在显著差距，且仿真中的优势未必能延续到真实部署中。不过，<strong>RoboDojo</strong> 本身具备较好的评估效率和可复现性。具体结果如下：</p>
 <h3>1.仿真结果</h3>
 <p>目前领先策略仍远低于人类水平：目前领先模型包括 Hy-Embodied-0.5-VLA、Spatial Forcing、π0.5、X-VLA 等，但最佳策略平均成功率仅 <strong>8.80%</strong>、平均分 <strong>13.07</strong>，远低于人类专家的 <strong>76.03%</strong> 和 <strong>80.42</strong> 分，说明现有策略距离稳定完成任务仍有巨大差距。</p>
-<figure class="article-figure"><a href="assets/robodojo/S5.T1.png" aria-label="查看大图：图｜ RoboDojo 仿真基准排行榜。"><img src="assets/robodojo/S5.T1.png" alt="图｜ RoboDojo 仿真基准排行榜。" loading="lazy"></a><figcaption>图｜ RoboDojo 仿真基准排行榜。</figcaption></figure>
+<figure class="article-figure"><a href="assets/robodojo/S5.T1.png?v=20261230-complete" aria-label="查看大图：图｜ RoboDojo 仿真基准排行榜。"><img src="assets/robodojo/S5.T1.png?v=20261230-complete" alt="图｜ RoboDojo 仿真基准排行榜。" loading="lazy"></a><figcaption>图｜ RoboDojo 仿真基准排行榜。</figcaption></figure>
 <p>不同模型能力发展不均衡：Spatial Forcing 更擅长泛化，X-VLA 在精细操作上领先，π0.5 在开放任务上相对更强，Hy-Embodied-0.5-VLA 则在长程执行、记忆和总体表现上最好；但这些优势多局限于单一维度，难以覆盖完整任务集。即使在表现较好的泛化和长程维度，最佳成功率也不足 15%，精细控制、记忆和开放指令理解仍是短板。</p>
 <p>泛化方面，场景随机化会显著削弱策略表现：Hy-Embodied-0.5-VLA 在标准场景下领先，但随机化后下降 <strong>92.9%</strong>；Spatial Forcing 在随机场景下相对更稳，但绝对表现仍很低。当前策略对视觉和空间分布变化高度敏感，可靠泛化仍需要更稳定的控制、闭环校正和失败恢复能力。</p>
-<figure class="article-figure"><a href="assets/robodojo/S6.T3.png" aria-label="查看大图：图｜标准与随机化视觉设置下的策略性能。"><img src="assets/robodojo/S6.T3.png" alt="图｜标准与随机化视觉设置下的策略性能。" loading="lazy"></a><figcaption>图｜标准与随机化视觉设置下的策略性能。</figcaption></figure>
+<figure class="article-figure"><a href="assets/robodojo/S6.T3.png?v=20261230-complete" aria-label="查看大图：图｜标准与随机化视觉设置下的策略性能。"><img src="assets/robodojo/S6.T3.png?v=20261230-complete" alt="图｜标准与随机化视觉设置下的策略性能。" loading="lazy"></a><figcaption>图｜标准与随机化视觉设置下的策略性能。</figcaption></figure>
 <p>长程执行方面：动作先验、具身预训练和空间 grounding 带来的提升仍然有限。Hy- Embodied-0.5-VLA、π0.5 和 Spatial Forcing 成功率接近 15%，说明模型能推进部分多步任务；但最佳成功率仍不足 15%，且分数高于成功率，模型常能推进前期步骤，但难以稳定完成最终目标，技能组合、阶段决策和错误恢复能力仍不足。</p>
 <p>精细控制方面：X-VLA 表现最好，成功率 <strong>12.00%</strong>、分数 18.32，但仍远未达到可靠水平。Hy-Embodied-0.5-VLA 虽总体最佳，却在该维度落后于 X-VLA 和 Spatial Forcing，说明整体表现不能直接转化为局部精细控制；三维定位、平滑动作预测和闭环接触控制仍是短板。</p>
 <p>记忆方面：当前策略仍难以有效利用历史信息完成后续操作。Hy-Embodied-0.5-VLA 表现最好，具身预训练和动作先验有助于利用历史信息；但 EventVLA 的显式记忆设计和 X-WAM 的隐式时间记忆都未能带来稳定成功，表明记忆能力仍难以转化为可靠控制。</p>
 <p>开放语义操作方面：当前策略仍难以应对开放指令和新目标。即使表现最好的 π0.5，成功率也仅 <strong>1.67%</strong>、分数 1.98。强视觉-语言骨干虽能提升感知和语言理解，但尚不能稳定对齐开放指令、视觉 affordance 与可执行动作，语义目标到机器人行为的转化仍是关键短板。</p>
 <h3>2.真实世界结果</h3>
 <p>真实世界部署方面，当前通用机器人操作策略仍不可靠。最佳策略 π0.5 在 18 个真实任务上的成功率仅 <strong>12.8%</strong>、分数 <strong>22.9</strong>，远低于人类遥操作的满分表现。分数普遍高于成功率，说明模型常能完成部分步骤，却难以完成完整任务。</p>
-<figure class="article-figure"><a href="assets/robodojo/S5.T2.png" aria-label="查看大图：图｜ RoboDojo 真实世界基准排行榜。"><img src="assets/robodojo/S5.T2.png" alt="图｜ RoboDojo 真实世界基准排行榜。" loading="lazy"></a><figcaption>图｜ RoboDojo 真实世界基准排行榜。</figcaption></figure>
+<figure class="article-figure"><a href="assets/robodojo/S5.T2.png?v=20261230-complete" aria-label="查看大图：图｜ RoboDojo 真实世界基准排行榜。"><img src="assets/robodojo/S5.T2.png?v=20261230-complete" alt="图｜ RoboDojo 真实世界基准排行榜。" loading="lazy"></a><figcaption>图｜ RoboDojo 真实世界基准排行榜。</figcaption></figure>
 <p>仿真性能与真实可部署性并不完全一致。π0.5 在仿真和真实评估中均表现较强，但真实排名并不完全遵循仿真结果：InternVLA-A1、GalaxeaVLA 在真实测试中优于预期，部分仿真领先模型在真实机器人上优势缩小。仿真更适合能力诊断，真实评估则用于检验策略对感知噪声、校准误差、执行延迟和接触不稳定等物理因素的适应性。</p>
 <p>真实世界评估暴露了成功率之外的执行与安全风险。真实部署中会出现动作抖动、无效重复、接触不稳定甚至安全关键行为，DM0 等模型还需要人工监控或干预。这说明真实评估不能只看任务是否完成，还要检验策略在物理机器人上的控制稳定性和失败恢复能力。</p>
 <h3>3.评估效率与稳定性</h3>
 <p><strong>RoboDojo</strong> 具备较好的评估效率和稳定性。异构并行仿真提升了大规模测试吞吐量；真实世界评估中，π0.5 完成 180 次试验仅耗时 <strong>202 分钟</strong>，平均每个任务10 次试验约 11.2 分钟，体现了标准化重置、统一接口和本地部署带来的效率提升。</p>
-<figure class="article-figure"><a href="assets/robodojo/S6.T5.png" aria-label="查看大图：图｜每个任务的真实世界评估时间。"><img src="assets/robodojo/S6.T5.png" alt="图｜每个任务的真实世界评估时间。" loading="lazy"></a><figcaption>图｜每个任务的真实世界评估时间。</figcaption></figure>
+<figure class="article-figure"><a href="assets/robodojo/S6.T5.png?v=20261230-complete" aria-label="查看大图：图｜每个任务的真实世界评估时间。"><img src="assets/robodojo/S6.T5.png?v=20261230-complete" alt="图｜每个任务的真实世界评估时间。" loading="lazy"></a><figcaption>图｜每个任务的真实世界评估时间。</figcaption></figure>
 <p>重复评估结果显示，仿真与真实世界的最大成功率标准差分别仅 <strong>1.1 和 1.3 个百分点</strong>，榜单结果较稳定、可复现。</p>
-<figure class="article-figure"><a href="assets/robodojo/A3.T9.png" aria-label="查看大图：图｜多次重复运行中各任务真实世界评估的完整稳定性。"><img src="assets/robodojo/A3.T9.png" alt="图｜多次重复运行中各任务真实世界评估的完整稳定性。" loading="lazy"></a><figcaption>图｜多次重复运行中各任务真实世界评估的完整稳定性。</figcaption></figure>
+<figure class="article-figure"><a href="assets/robodojo/A3.T9.png?v=20261230-complete" aria-label="查看大图：图｜多次重复运行中各任务真实世界评估的完整稳定性。"><img src="assets/robodojo/A3.T9.png?v=20261230-complete" alt="图｜多次重复运行中各任务真实世界评估的完整稳定性。" loading="lazy"></a><figcaption>图｜多次重复运行中各任务真实世界评估的完整稳定性。</figcaption></figure>
 <h2>不足和未来发展</h2>
 <p>研究团队指出，尽管 <strong>RoboDojo</strong> 已覆盖仿真与真实世界评估，但当前机器人操作策略在泛化、长程执行、精细操作、记忆和开放任务理解上仍有明显短板；真实世界结果也表明，现有模型在复杂物理部署中仍不够稳定。</p>
 <p>研究团队表示，他们将在未来持续更新 <strong>RoboDojo</strong> 的策略、任务和评估结果，并扩展到更广泛的场景、机器人本体和感知模态，包括灵巧手操作、类人全身操作、触觉操作和移动操作等方向。</p>
