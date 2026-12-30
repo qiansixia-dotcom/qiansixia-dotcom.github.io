@@ -163,7 +163,7 @@ body:not(.article-page) .article-read { font-size: 16px; }
 .card-cover.cover-adajepa { object-position: center 30%; }
 .card-cover.cover-paper { object-fit: contain; background: #fff; padding: 12px; }
 .card-cover.cover-physical-intelligence,
-.card-cover.cover-robodojo { object-fit: contain; background: #fff; }
+.card-cover.cover-robodojo { object-fit: cover; object-position: center top; background: #fff; }
 .card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; width: 100%; padding: 24px 26px; }
 .publication-date { display: block; color: var(--muted); font-size: 12px; line-height: 1.6; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
 .writing-card h3 { color: var(--ink); font-size: 20px; font-weight: 600; line-height: 1.65; margin: 0 0 22px; }
