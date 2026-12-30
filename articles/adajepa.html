@@ -4,7 +4,7 @@
 <p>问题在于，多数世界模型在训练完成后参数便不再更新，难以及时适应真实场景中变化的视觉条件和物理属性。一旦编码器或预测器失准，误差就会在后续规划中逐步放大，最终导致任务失败。</p>
 <p>但我们人类则不同，感觉运动自适应机制是我们适应环境变化的核心能力。我们会根据感官反馈校准动作预测，也会根据新经验不断调整对环境的理解。</p>
 <p>受到了这一生物学原理的启发，杨立昆团队提出了能在部署过程中持续学习的<strong>自适应潜在世界模型 AdaJEPA</strong>，将自适应嵌入模型预测控制（MPC）的闭环中：<strong>每执行一个动作，就用实际观测的状态转移校正模型，再用更新后的模型重新规划</strong>。</p>
-<figure class="article-figure"><a aria-label="查看大图：论文首页信息（按官方 HTML 排版）" href="assets/adajepa/paper.png"><img alt="论文首页信息（按官方 HTML 排版）" loading="lazy" src="assets/adajepa/paper.png"/></a><figcaption>论文首页信息（按官方 HTML 排版）</figcaption></figure>
+<figure class="article-figure"><a aria-label="查看大图：AdaJEPA 论文标题、作者与机构信息" href="assets/adajepa/paper.png?v=20261230-original"><img alt="AdaJEPA 论文标题、作者与机构信息" loading="lazy" src="assets/adajepa/paper.png?v=20261230-original"/></a><figcaption>AdaJEPA 论文标题、作者与机构信息</figcaption></figure>
 <p><strong>论文链接：</strong><a href="https://arxiv.org/abs/2606.32026">https://arxiv.org/abs/2606.32026</a></p>
 <p>结果显示，AdaJEPA 在分布内任务和多种分布偏移下都能稳定提高规划成功率，即使<strong>每次重新规划前只做一次轻量更新</strong>，也普遍优于训练后参数不再更新的世界模型。</p>
 <p><strong>这项工作为自适应世界模型开启了一个有前景的方向：</strong>世界模型应在行动过程中持续根据真实反馈校准预测、更新表征，从而更好地适应变化的环境。</p>
@@ -32,7 +32,7 @@
 <figure class="article-figure"><a aria-label="查看大图：图｜PointMaze-Medium 在动力学变化条件下的规划轨迹。" href="assets/adajepa/dynamics.png"><img alt="图｜PointMaze-Medium 在动力学变化条件下的规划轨迹。" loading="lazy" src="assets/adajepa/dynamics.png"/></a><figcaption>图｜PointMaze-Medium 在动力学变化条件下的规划轨迹。</figcaption></figure>
 <h2>3.AdaJEPA 在多种 JEPA 实现上均有提升</h2>
 <p>为验证 AdaJEPA 是否依赖某一种特定模型实现，研究团队在 PushT 推物体任务上，分别更换表征形式、模型架构、训练目标和规划器进行测试。结果显示，AdaJEPA 在这些设置下都能提高规划成功率；即使基线模型已经充分训练、评估仍在分布内，测试时自适应依然带来稳定增益，<strong>每次重新规划只增加约 0.01–0.03 秒延迟</strong>。</p>
-<figure class="article-figure"><a aria-label="查看大图：图｜不同实现下的 AdaJEPA 表现。" href="assets/adajepa/S4.T2.png"><img alt="图｜不同实现下的 AdaJEPA 表现。" loading="lazy" src="assets/adajepa/S4.T2.png"/></a><figcaption>图｜不同实现下的 AdaJEPA 表现。</figcaption></figure>
+<figure class="article-figure"><a aria-label="查看大图：图｜不同实现下的 AdaJEPA 表现。" href="assets/adajepa/S4.T2.png?v=20261230-complete"><img alt="图｜不同实现下的 AdaJEPA 表现。" loading="lazy" src="assets/adajepa/S4.T2.png?v=20261230-complete"/></a><figcaption>图｜不同实现下的 AdaJEPA 表现。</figcaption></figure>
 <h2>4.AdaJEPA 不是从头学习新世界，而是在校正已有预测</h2>
 <p>可视化结果显示，AdaJEPA 的自适应更像是在校准，而不是重新学习。研究团队将自适应后的预测轨迹解码出来后发现，即使遇到视觉扰动或未见形状，解码结果仍倾向于保留训练分布中的结构特征。例如，红色方块会被解码成训练中常见的灰色方块，未见形状也会被解码成相近的已见形状。</p>
 <figure class="article-figure"><a aria-label="查看大图：图｜视觉变化和形状变化条件下的 AdaJEPA 规划轨迹示例。" href="assets/adajepa/S4.F6.png"><img alt="图｜视觉变化和形状变化条件下的 AdaJEPA 规划轨迹示例。" loading="lazy" src="assets/adajepa/S4.F6.png"/></a><figcaption>图｜视觉变化和形状变化条件下的 AdaJEPA 规划轨迹示例。</figcaption></figure>
