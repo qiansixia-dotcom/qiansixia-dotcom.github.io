@@ -6,7 +6,7 @@
 <article><p>在长程 Agent 和 coding 任务中，如何提升强化学习（RL）效率，仍是当前的核心难题。</p>
 <p>目前，现有 LLM RL 流水线多采用同步、批量式流程，往往需要等待整批 rollout 完成后才能更新，效率提升受限。异步 RL 虽然可缓解同步等待问题，但现有方法多侧重提升系统吞吐，较少兼顾训练稳定性与任务效果；此外，GRPO 方法依赖组式采样，也难以直接适配异步 Agent 训练。</p>
 <p>针对这个问题，来自清华大学KEG实验室的研究团队提出了<strong>单 rollout 异步优化（Single-rollout Asynchronous Optimization，SAO）</strong>方法。SAO 用单 rollout 采样替代 GRPO 的组式采样，即每个输入任务只生成一条可立即用于训练的 rollout ，从而降低离策略影响并提升泛化能力。</p>
-<figure class="article-figure"><a aria-label="查看大图：论文首页信息（按官方 HTML 排版）" href="assets/sao/paper.png"><img alt="论文首页信息（按官方 HTML 排版）" loading="lazy" src="assets/sao/paper.png"/></a><figcaption>论文首页信息（按官方 HTML 排版）</figcaption></figure><p>论文链接：<a href="https://arxiv.org/abs/2607.07508">https://arxiv.org/abs/2607.07508</a></p>
+<figure class="article-figure"><a aria-label="查看 SAO 论文首页大图" href="assets/sao/paper.png?v=20261230-original"><img alt="SAO 论文首页" loading="lazy" src="assets/sao/paper.png?v=20261230-original"/></a><figcaption>论文链接：<a href="https://arxiv.org/abs/2607.07508">https://arxiv.org/abs/2607.07508</a></figcaption></figure>
 <p>研究结果显示，<strong>SAO 可稳定训练 1000 步</strong>，并在 Agent 编码和数学推理基准上持续优于 GRPO 及其变体；同时，单 rollout RL 在模拟在线学习任务中也展现出对动态环境的适应能力。</p>
 <p>这项工作为高效 RL 训练提供了一种可行思路，并已部署到 GLM-5.2（750B-A40B）的 Agent RL 的训练流水线中。</p><figure class="article-figure"><a aria-label="查看大图：图｜SAO 在推理和代码基准上的表现。" href="assets/sao/S0.F1.png"><img alt="图｜SAO 在推理和代码基准上的表现。" loading="lazy" src="assets/sao/S0.F1.png"/></a><figcaption>图｜SAO 在推理和代码基准上的表现。</figcaption></figure>
 <h2>SAO是如何稳定异步训练的？</h2><p>在整体框架上，SAO 采用单 rollout 异步优化：<strong>每个输入任务只生成一条训练 rollout ，完成后立即进入训练</strong>。为了让流程平稳运行，SAO 设计了直接双边重要性采样、价值模型强化和多轮 Agent 轨迹处理机制，并扩大价值模型预训练数据规模。具体流程如下：</p>

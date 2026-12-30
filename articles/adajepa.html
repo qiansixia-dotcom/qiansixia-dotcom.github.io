@@ -4,8 +4,7 @@
 <p>问题在于，多数世界模型在训练完成后参数便不再更新，难以及时适应真实场景中变化的视觉条件和物理属性。一旦编码器或预测器失准，误差就会在后续规划中逐步放大，最终导致任务失败。</p>
 <p>但我们人类则不同，感觉运动自适应机制是我们适应环境变化的核心能力。我们会根据感官反馈校准动作预测，也会根据新经验不断调整对环境的理解。</p>
 <p>受到了这一生物学原理的启发，杨立昆团队提出了能在部署过程中持续学习的<strong>自适应潜在世界模型 AdaJEPA</strong>，将自适应嵌入模型预测控制（MPC）的闭环中：<strong>每执行一个动作，就用实际观测的状态转移校正模型，再用更新后的模型重新规划</strong>。</p>
-<figure class="article-figure"><a aria-label="查看大图：AdaJEPA 论文标题、作者与机构信息" href="assets/adajepa/paper.png?v=20261230-original"><img alt="AdaJEPA 论文标题、作者与机构信息" loading="lazy" src="assets/adajepa/paper.png?v=20261230-original"/></a><figcaption>AdaJEPA 论文标题、作者与机构信息</figcaption></figure>
-<p><strong>论文链接：</strong><a href="https://arxiv.org/abs/2606.32026">https://arxiv.org/abs/2606.32026</a></p>
+<figure class="article-figure"><a aria-label="查看 AdaJEPA 论文首页大图" href="assets/adajepa/paper.png?v=20261230-original"><img alt="AdaJEPA 论文首页" loading="lazy" src="assets/adajepa/paper.png?v=20261230-original"/></a><figcaption>论文链接：<a href="https://arxiv.org/abs/2606.32026">https://arxiv.org/abs/2606.32026</a></figcaption></figure>
 <p>结果显示，AdaJEPA 在分布内任务和多种分布偏移下都能稳定提高规划成功率，即使<strong>每次重新规划前只做一次轻量更新</strong>，也普遍优于训练后参数不再更新的世界模型。</p>
 <p><strong>这项工作为自适应世界模型开启了一个有前景的方向：</strong>世界模型应在行动过程中持续根据真实反馈校准预测、更新表征，从而更好地适应变化的环境。</p>
 <h2>AdaJEPA：一个懂“自适应”的世界模型</h2>
