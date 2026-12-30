@@ -162,9 +162,6 @@ body:not(.article-page) .article-read { font-size: 16px; }
 .card-cover { width: 100%; aspect-ratio: 2.3; height: auto; object-fit: cover; flex-shrink: 0; border-bottom: 1px solid #edf0eb; }
 .card-cover.cover-adajepa { object-position: center 30%; }
 .card-cover.cover-paper { object-fit: contain; background: #fff; padding: 12px; }
-.card-cover.cover-wam-survey { aspect-ratio: 1712 / 1106; object-fit: contain; padding: 0; background: #fff; }
-.card-cover.cover-robodojo,
-.card-cover.cover-physical-intelligence { aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
 .card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; width: 100%; padding: 24px 26px; }
 .publication-date { display: block; color: var(--muted); font-size: 12px; line-height: 1.6; font-variant-numeric: tabular-nums; margin-bottom: 12px; }
 .writing-card h3 { color: var(--ink); font-size: 20px; font-weight: 600; line-height: 1.65; margin: 0 0 22px; }
